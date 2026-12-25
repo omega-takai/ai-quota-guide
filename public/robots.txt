@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-quota-guide.omega-playground.workers.dev/sitemap.xml
