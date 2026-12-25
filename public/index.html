@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini &amp; Anthropic トークン枠とおすすめ使い分けガイド</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-soft: #eef5ff;
+      --green: #1e7e34;
+      --green-soft: #edf7f0;
+      --amber: #9a6700;
+      --amber-soft: #fff8e6;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 80px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f5f5f7;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 13.5px;
+      color: #3a3a3c;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .refs {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .refs a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .refs a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">AI Usage &amp; Quota Guide</div>
+      <h1>Gemini・Anthropic トークン枠とおすすめ使い分け</h1>
+      <p class="lead">
+        Gemini（チャット／タスク／音声）と Anthropic（Claude）の消費枠ルール、サブエージェントを使う本来の意味、Google AI アカウント保有時の実践的な使い分けを整理しました。
+      </p>
+    </header>
+
+    <!-- Section 1 -->
+    <section>
+      <h2><span class="section-num">1</span>利用枠・トークン消費の比較</h2>
+      <p>
+        サブスクリプション版はどちらも<strong>「5時間枠 ＋ 週間上限」の2層構造</strong>で、機能間で枠を共有します。Anthropic のみ、API 利用時は完全な従量課金・分単位レート制限に分かれます。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>Gemini（チャット＆タスク）</th>
+              <th>Anthropic（Claude サブスク）</th>
+              <th>Anthropic（API）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>枠の共有範囲</th>
+              <td><strong>チャットとタスクで完全共有</strong></td>
+              <td><strong>全アプリで共有</strong><br>（Web / Desktop / Claude Code 等）</td>
+              <td>組織・ワークスペース単位</td>
+            </tr>
+            <tr>
+              <th>リセット周期</th>
+              <td><strong>5時間ごと</strong> ＋ <strong>週間上限</strong></td>
+              <td><strong>5時間ごと</strong>（初回送信から）＋ <strong>週間上限</strong><br><span style="color:var(--muted);font-size:12px;">※認証済 Ultra は5時間枠なし</span></td>
+              <td><strong>1分ごと</strong>のレート制限<br>（RPM / ITPM / OTPM）</td>
+            </tr>
+            <tr>
+              <th>消費の基準</th>
+              <td>計算リソース量<br>（モデル・会話長・機能で変動）</td>
+              <td>計算リソース量<br>（会話長・添付・ツール・思考量で変動）</td>
+              <td>実入出力トークン数<br>（従量課金＋月間支出上限）</td>
+            </tr>
+            <tr>
+              <th>確認場所</th>
+              <td>設定 ＞ 使用量の上限（Usage Limits）</td>
+              <td>Settings ＞ Usage</td>
+              <td>Claude Console（レート制限）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="refs">
+        参照元：
+        <a href="https://support.google.com/gemini/answer/16275805?hl=en" target="_blank" rel="noopener">Google ヘルプ（Gemini Apps limits &amp; feature availability）</a> /
+        <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" target="_blank" rel="noopener">Claude Help Center（Usage and length limits）</a> /
+        <a href="https://platform.claude.com/docs/ja/api/rate-limits" target="_blank" rel="noopener">Claude Platform Docs（レート制限）</a>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section>
+      <h2><span class="section-num">2</span>Gemini タスクとサブエージェントの意味</h2>
+
+      <div class="callout">
+        <strong>「同時実行最大15件」はサブエージェントの数ではない：</strong>
+        手動実行・定期実行を含む<strong>タスク（親ジョブ）自体の同時実行上限</strong>です。スケジュール登録数は Free/Plus で最大10件、Pro/Ultra で最大50件までとなります。
+      </div>
+
+      <h3>トークン消費は同じ（または微増）なのにサブエージェントを使う理由</h3>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">コンテキスト汚染の防止 <span class="badge badge-blue">精度</span></div>
+          <p>1つのスレッドに大量の検索結果や試行錯誤を溜めず、各サブエージェントが独立空間で作業して<strong>結論だけを親に返す</strong>ことで回答品質を保ちます。</p>
+        </div>
+        <div class="card">
+          <div class="card-title">並列実行による時短 <span class="badge badge-blue">速度</span></div>
+          <p>複数の調査・分析を1体で順番にこなすのではなく同時に走らせるため、完了までの待ち時間を大幅に短縮できます。</p>
+        </div>
+        <div class="card">
+          <div class="card-title">独立した役割分担 <span class="badge badge-blue">多角性</span></div>
+          <p>「設計担当」「セキュリティレビュー担当」「反論担当」のように視点を分離でき、バイアスの少ない検証が可能です。</p>
+        </div>
+      </div>
+
+      <h3>Gemini タスクのおすすめユースケース</h3>
+      <ul>
+        <li><strong>定期レポートの自動化：</strong>毎朝の技術・AIニュース収集と要約、週次の競合・仕様変更チェックなど。</li>
+        <li><strong>並列リサーチ＆1枚まとめ：</strong>複数のライブラリやサービスをサブエージェントに分担調査させ、1つの Markdown レポートに統合。</li>
+        <li><strong>時間のかかる作業の投げっぱなし：</strong>複数ソースをまたぐ深い調査やドキュメント整理をバックグラウンド実行し、完了通知だけ受け取る。</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section>
+      <h2><span class="section-num">3</span>音声入力のトークン消費ルール</h2>
+      <p>音声を「文字起こししてから送る」か、「音声データのままモデルに渡す」かで消費量が大きく変わります。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">マイクボタンでの音声入力 <span class="badge badge-green">消費：通常と同じ</span></div>
+          <p>Gemini / Claude / Antigravity 等の入力欄マイク（ディクテーション）や OS・専用ツールの音声入力。</p>
+          <ul>
+            <li>送信前にテキストへ変換されるため、LLM にはテキストトークンのみ渡る。</li>
+            <li><strong>手打ちと完全に同じ消費量</strong>で、追加コストなし。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">リアルタイム音声会話・音声添付 <span class="badge badge-amber">消費：多め</span></div>
+          <p>Gemini Live、音声ファイル添付、Claude アプリの音声モードなど。</p>
+          <ul>
+            <li><strong>Gemini：</strong>音声自体が <strong>1秒あたり32トークン</strong>（1分＝約1,920トークン）として計算される。</li>
+            <li><strong>Claude：</strong>会話の往復回数とコンテキストが伸びやすく、テキストより枠の減りが早くなりやすい。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section>
+      <h2><span class="section-num">4</span>Google AI アカウントのおすすめ使い分け</h2>
+      <p>
+        チャットとタスクは同じ枠を消費するため、<strong>「対話の即時性」「裏処理・並列性」「トークン効率」</strong>の3軸で使い分けるのが最も効率的です。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>機能・モード</th>
+              <th>向いている作業</th>
+              <th>枠を節約・最適化するコツ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>通常チャット</strong><br><span class="badge badge-green">日常のメイン</span></td>
+              <td>壁打ち、仕様相談、単発の質問、コードレビュー、短い文章作成</td>
+              <td>
+                入力は<strong>マイク音声入力（ディクテーション）</strong>を使うと高速かつ消費はテキストと同じ。話題が変わったら新規チャットにしてコンテキスト肥大を防ぐ。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Gemini タスク</strong><br><span class="badge badge-blue">自律・並列・定期</span></td>
+              <td>毎朝のニュース要約、複数製品の比較調査、多角的な設計レビュー</td>
+              <td>
+                「調査範囲を絞った3〜5体のサブエージェント」に並列実行させ、最終出力を1ファイルに統合。定期タスクは必要な頻度（毎日／毎週）に絞って週間枠を守る。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Live</strong><br><span class="badge badge-amber">ハンズフリー対話</span></td>
+              <td>移動中・家事中のアイデア出し、画面を見ながらの口頭相談</td>
+              <td>
+                1分あたり約1,920トークン相当を消費するため、長時間の雑談より<strong>「5〜10分で要点を整理する」</strong>使い方が枠効率◎。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>他AIとの併用</strong><br><span class="badge badge-blue">枠の分散</span></td>
+              <td>ローカル開発（Claude Code 等）や、Gemini の5時間枠温存時</td>
+              <td>
+                Gemini と Anthropic は枠が完全に独立。重いリサーチや定期収集は Gemini タスクへ寄せ、ローカル実装や長時間の開発セッションは別枠で回すと詰まりにくい。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Generated on December 25, 2026 &mdash; AI Quota &amp; Workflow Reference
+    </footer>
+  </div>
+</body>
+</html>
