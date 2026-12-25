@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026年 Google AI 活用チップス＆プロンプト70選 | AI Usage &amp; Quota Guide</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-hover: #005bb5;
+      --accent-soft: #eef5ff;
+      --green: #1e7e34;
+      --green-soft: #edf7f0;
+      --amber: #9a6700;
+      --amber-soft: #fff8e6;
+      --purple: #6b21a8;
+      --purple-soft: #f5f0ff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 20px 80px;
+    }
+
+    /* スクリーンリーダー専用テキスト */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* スキップリンク */
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    :where(a:any-link, button, input):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 共通サイトナビゲーション */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 32px;
+    }
+
+    .site-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .site-nav-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .site-nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .site-nav-link:hover {
+      background: #f2f2f7;
+      color: var(--text);
+    }
+
+    .site-nav-link[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 12px;
+    }
+
+    .source-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .source-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .source-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* 検索・カテゴリ絞り込みパネル */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-block-size: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fafafa;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .result-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .clear-btn {
+      min-block-size: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #f2f2f7;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-block-size: 34px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: #f2f2f7;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    /* カテゴリセクション */
+    .category-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+
+    /* 初期ビューポート外のセクションはレンダリングを遅延して高速化 */
+    .category-section.deferred-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 900px;
+    }
+
+    .category-section[hidden] {
+      display: none;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .category-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* チップス一覧グリッド */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .tip-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tip-card[hidden] {
+      display: none;
+    }
+
+    .tip-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tip-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .tip-body {
+      font-size: 13.5px;
+      color: #3a3a3c;
+      line-height: 1.7;
+    }
+
+    .tip-body a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .tip-body a:hover {
+      text-decoration: underline;
+    }
+
+    /* プロンプト例ボックス */
+    .prompt-box {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .copy-btn {
+      min-block-size: 28px;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f5f5f7;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .prompt-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state p {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .category-section {
+        padding: 20px 16px;
+      }
+      .controls {
+        padding: 16px;
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">メインコンテンツへ移動</a>
+
+  <div class="container">
+    <nav class="site-nav" aria-label="サイトメニュー">
+      <a href="/" class="site-brand">AI Usage &amp; Quota Guide</a>
+      <ul class="site-nav-list">
+        <li><a href="/" class="site-nav-link">トークン枠・使い分け</a></li>
+        <li><a href="/tips/" class="site-nav-link" aria-current="page">2026年チップス70選</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Google AI Tips &amp; Prompts 2026</div>
+      <h1 id="main-content" tabindex="-1">2026年 Google AI 活用チップス＆プロンプト70選（日本語版）</h1>
+      <p class="lead">
+        最新 Gemini モデル、検索の AI モード、Ask Maps、Gemini in Chrome など、Google が 2026 年に紹介した特に役立つ70の活用術とプロンプトをカテゴリ別に整理しました。
+      </p>
+      <p class="source-meta">
+        出典：<a href="https://x.com/NewsFromGoogle/status/2135763894199050439" target="_blank" rel="noopener noreferrer">@NewsFromGoogle「70 of our most helpful tips and prompts of 2026」</a>（2026年12月24日公開）
+      </p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="チップス検索と絞り込み">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <label for="tips-search" class="visually-hidden">チップスをキーワード検索</label>
+            <input
+              id="tips-search"
+              class="search-input"
+              type="search"
+              placeholder="キーワードで検索（例：Gmail、プロンプト、Pixel、翻訳、旅行、Canvas...）"
+              autocomplete="off"
+            />
+          </div>
+          <span id="result-count" class="result-count" aria-live="polite">全 70 件を表示中</span>
+          <button id="clear-filters" class="clear-btn" type="button" hidden>条件をクリア</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="カテゴリ絞り込み">
+          <button type="button" class="filter-btn" data-category="all" aria-pressed="true">すべて (70)</button>
+          <button type="button" class="filter-btn" data-category="workspace" aria-pressed="false">1. 仕事・Workspace (9)</button>
+          <button type="button" class="filter-btn" data-category="daily-ai" aria-pressed="false">2. Gemini・自動化 (10)</button>
+          <button type="button" class="filter-btn" data-category="learning" aria-pressed="false">3. 学習・リサーチ (7)</button>
+          <button type="button" class="filter-btn" data-category="dev" aria-pressed="false">4. 開発・アプリ構築 (7)</button>
+          <button type="button" class="filter-btn" data-category="shopping" aria-pressed="false">5. 買い物・家計・家電 (8)</button>
+          <button type="button" class="filter-btn" data-category="lifestyle" aria-pressed="false">6. 暮らし・健康・動画 (6)</button>
+          <button type="button" class="filter-btn" data-category="travel" aria-pressed="false">7. 旅行・マップ (8)</button>
+          <button type="button" class="filter-btn" data-category="media" aria-pressed="false">8. 写真・動画・画像生成 (6)</button>
+          <button type="button" class="filter-btn" data-category="security" aria-pressed="false">9. 安全・ファミリー (9)</button>
+        </div>
+      </section>
+
+      <div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>条件に一致するチップスが見つかりませんでした。</p>
+        <button id="empty-reset" class="clear-btn" type="button">すべてのチップスを表示</button>
+      </div>
+
+      <!-- Category 1: 仕事・Google Workspace (1-9) -->
+      <section class="category-section" data-category="workspace">
+        <div class="category-header">
+          <h2><span class="section-num">1</span>仕事・Google Workspace 活用（#1〜#9）</h2>
+          <span class="category-count">9件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#1</span>
+              <h3 class="tip-title">ラフなメモを Gemini で洗練された職務経歴書に仕上げる</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini アプリ</a>に<a href="https://blog.google/innovation-and-ai/products/gemini-app/update-resume-with-gemini/" target="_blank" rel="noopener noreferrer">これまでの実績メモと応募先の求人票を共有</a>すると、力強いアクション動詞への言い換えや成果の数値化、募集ポジションに合わせた最適化を行えます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#1）">コピー</button>
+              </div>
+              <p class="prompt-text">プロの職務経歴書ライターとして振る舞ってください。私のこれまでの仕事に関する未編集のメモをもとに、［職種名］向けのインパクトのある職務経歴箇条書きを4つ作成してください。各項目は力強い動詞で始め、簡潔でプロフェッショナル、かつATS（採用管理システム）に強いトーンにしてください。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#2</span>
+              <h3 class="tip-title">Workspace の音声機能でハンズフリーに文書作成＆メール検索</h3>
+            </div>
+            <p class="tip-body">
+              手を使わずに仕事や日常の事務作業を片付けられます。<a href="https://blog.google/products-and-platforms/products/workspace/voice-features-gmail-docs-keep/" target="_blank" rel="noopener noreferrer">Gmail、Google ドキュメント、Google Keep で自然に話しかける</a>だけで、下書きの音声入力、受信トレイからの要点抽出、移動中のアイデアメモが可能です。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#3</span>
+              <h3 class="tip-title">Google Meet で63言語のリアルタイム音声翻訳を使う</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener noreferrer">Gemini 4 Live Translate</a> により、<a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">Google Meet</a> の1対1やチーム会議で63言語の任意の組み合わせによるリアルタイム音声翻訳が可能に。各参加者が数クリックで自分の希望言語の翻訳音声・字幕をオンにでき、他の参加者の邪魔になりません。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#4</span>
+              <h3 class="tip-title">Google スプレッドシートで最大3,000セルを Web 出典リンク付きで一括入力</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google スプレッドシート</a>の「Fill with Gemini」と <code>=AI</code> 関数を使うと、1リクエストあたり最大3,000セルの入力・分類・リサーチを実行できます。セルごとにクリック可能な Web 出典リンクが付くため、ファクトチェックも素早く行えます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#5</span>
+              <h3 class="tip-title">Google ドキュメント＆ドライブで Markdown をそのまま共同編集</h3>
+            </div>
+            <p class="tip-body">
+              AI プロンプトや技術文書に欠かせない Markdown（<code>.md</code>）ファイルを、変換なしで Google ドキュメントと <a href="https://workspace.google.com/products/drive/" target="_blank" rel="noopener noreferrer">Google ドライブ</a>上で<a href="https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more" target="_blank" rel="noopener noreferrer">プレビュー・編集・共同作業</a>できるようになりました。リアルタイムコメントや版管理、レンダリングプレビューにも対応しています。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#6</span>
+              <h3 class="tip-title">お気に入りプロンプトを Chrome のワンクリック「Skills」に保存</h3>
+            </div>
+            <p class="tip-body">
+              同じプロンプトを毎回入力する必要はもうありません。デスクトップ版 <a href="https://blog.google/products-and-platforms/products/chrome/skills-in-chrome/" target="_blank" rel="noopener noreferrer">Chrome の Skills</a> を使えば、<a href="https://gemini.google/overview/gemini-in-chrome/" target="_blank" rel="noopener noreferrer">Gemini in Chrome</a> の履歴や内蔵ライブラリからプロンプトを保存し、<code>/</code> 入力や <code>+</code> クリックでいつでも再実行可能。レシピのPFCバランス計算や、開いている複数タブのスペック比較が一瞬でできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#7</span>
+              <h3 class="tip-title">Gmail を自然な言葉で検索し、長いスレッドを AI 要約</h3>
+            </div>
+            <p class="tip-body">
+              キーワード検索の代わりに、<a href="https://workspaceupdates.googleblog.com/2026/09/gmail-searchs-ai-overviews-now-available-globally.html" target="_blank" rel="noopener noreferrer">Gmail の検索バーへ自然な日本語で質問</a>するとメール内容から AI 概要を即座に生成。個人用 Gmail アカウントでも長いスレッドの AI 要約で素早くキャッチアップできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#8</span>
+              <h3 class="tip-title">Google Meet の「Quick notes」とワンクリック後処理で会議を素早く締める</h3>
+            </div>
+            <p class="tip-body">
+              Google Meet の「メモ作成を自動化」は、決定事項とネクストアクションを1ページに凝縮した <a href="https://workspaceupdates.googleblog.com/2026/09/quick-notes-in-take-notes-for-me.html" target="_blank" rel="noopener noreferrer">Quick notes</a> がデフォルトに（全文書き起こしも別タブ保存）。<a href="https://workspaceupdates.googleblog.com/2026/10/find-your-routine-next-steps-on-post-meeting-screen-in-Google-Meet.html" target="_blank" rel="noopener noreferrer">会議終了画面</a>から <a href="https://workspace.google.com/studio/" target="_blank" rel="noopener noreferrer">Workspace Studio</a> 経由でフォローアップメール作成や <a href="https://workspace.google.com/products/tasks/" target="_blank" rel="noopener noreferrer">Google Tasks</a> 同期もワンクリックです。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="workspace">
+            <div class="tip-top">
+              <span class="tip-num">#9</span>
+              <h3 class="tip-title">Google Vids × Omni 1.2 でより長く高品質な AI 動画を生成</h3>
+            </div>
+            <p class="tip-body">
+              Gemini Omni 1.2 Flash 搭載の <a href="https://workspace.google.com/products/vids/" target="_blank" rel="noopener noreferrer">Google Vids</a> で、<a href="https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/" target="_blank" rel="noopener noreferrer">より長尺・高品質な AI 動画クリップ生成</a>、精密な編集、1080p アップスケーリングに対応。2027年1月31日までは Google アカウント保持者全員、月間生成枠が4本から25本（6倍超）に拡大されています。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 2: Gemini アプリ・日々の自動化 (10-19) -->
+      <section class="category-section deferred-section" data-category="daily-ai">
+        <div class="category-header">
+          <h2><span class="section-num">2</span>Gemini アプリ・日々のタスク自動化（#10〜#19）</h2>
+          <span class="category-count">10件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#10</span>
+              <h3 class="tip-title">Gemini アプリの「ノートブック」でプロジェクトや資料を一元管理</h3>
+            </div>
+            <p class="tip-body">
+              サイドパネルの「新しいノートブック」から、授業・転職活動・旅行などの専用スペースを作成可能。過去のチャットや PDF・学習メモをまとめ、カスタム指示を設定しておけば、<a href="https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/" target="_blank" rel="noopener noreferrer">Gemini のノートブック</a>がプロジェクト文脈を保持したまま Web 検索も併用してくれます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#11</span>
+              <h3 class="tip-title">他社 AI からの乗り換え時にチャット履歴と好みをそのまま移行</h3>
+            </div>
+            <p class="tip-body">
+              Gemini を新しく始めるときも、<a href="https://blog.google/innovation-and-ai/products/gemini-app/switch-ai-assistants-transfer-history" target="_blank" rel="noopener noreferrer">これまでの AI チャット履歴を引き継げる</a>のでゼロからやり直す必要はありません。<a href="https://gemini.google/import-memory/" target="_blank" rel="noopener noreferrer">Gemini のインポート設定</a>から内蔵の好み抽出プロンプトを以前使っていた AI に貼り付け、エクスポートした ZIP をアップロードすれば続きから使えます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#12</span>
+              <h3 class="tip-title">Gemini Live でカメラや画面を共有しながら目の前の課題を解決</h3>
+            </div>
+            <p class="tip-body">
+              Gemini アプリの Live アイコンからカメラを選び、<a href="https://blog.google/products-and-platforms/products/gemini/gemini-live-camera-how-to/" target="_blank" rel="noopener noreferrer">複雑な説明書や点滅するエラーコードにスマホをかざす</a>だけで手順を案内。画面共有でアプリの操作相談もでき、店頭商品のウィッシュリスト化やオンライン比較表の Google ドキュメント／シート作成まで通話終了後に裏で完了させて通知してくれます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#13</span>
+              <h3 class="tip-title">Gemini Live に話しかけて1日の予定確認＆受信トレイを音声整理</h3>
+            </div>
+            <p class="tip-body">
+              Gemini Live で「今日の重要なメールと予定を教えて」と尋ねれば、Gmail とカレンダーの重要情報を<a href="https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/" target="_blank" rel="noopener noreferrer">音声で要約</a>してくれます。メールの検索・要約・スター付け・アーカイブ・削除もハンズフリーで実行可能です。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#13）">コピー</button>
+              </div>
+              <p class="prompt-text">今日チェックすべき重要なメールと予定を教えて。あと、子どもの学校から急ぎのメールは来ている？</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#14</span>
+              <h3 class="tip-title">Pixel ホーム画面で自分だけのカスタムウィジェットを生成</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://store.google.com/category/phones" target="_blank" rel="noopener noreferrer">Pixel</a> のホーム画面を長押しし、「ウィジェット」→「作成」から欲しいウィジェットを言葉で説明するだけ。月間支出トラッカー、旅行カウントダウン、進捗リマインダー付きの「2027年目標トラッカー」などを数タップで作れます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#15</span>
+              <h3 class="tip-title">Gemini in Chrome の「auto browse」に複数ステップの Web 作業を委任</h3>
+            </div>
+            <p class="tip-body">
+              イベント駐車場の予約、定期購入の更新、旅行手配などの<a href="https://blog.google/products-and-platforms/products/chrome/gemini-in-chrome-android-auto-browse" target="_blank" rel="noopener noreferrer">面倒なブラウザ作業</a>を Gemini in Chrome の <a href="https://support.google.com/chrome/answer/16821166" target="_blank" rel="noopener noreferrer">auto browse</a> にお任せ可能。重要な操作の前には必ず確認を求めてくれるので安心です。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#16</span>
+              <h3 class="tip-title">新しい「Gemini エージェント」タブで日々の予定や雑務を継続管理</h3>
+            </div>
+            <p class="tip-body">
+              Gemini アプリ左メニューの<a href="https://gemini.google/overview/agent/" target="_blank" rel="noopener noreferrer">「Agent」タブ</a>を使うと、ちょっとした質問から進行中の計画、裏での雑務まで<a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener noreferrer">1つの連続した会話</a>で管理可能。カレンダーへの締切登録や Gmail 返信下書き、朝のブリーフィングまで対応し、進捗は Activity で確認・ワンタップ承認できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#17</span>
+              <h3 class="tip-title">Pixel の「Rambler」で音声入力メッセージのフィラーを自動整形</h3>
+            </div>
+            <p class="tip-body">
+              Pixel 10 / Pixel 11 や新型 motorola signature 27 の <a href="https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices" target="_blank" rel="noopener noreferrer">Gemini Intelligence</a> 機能「Rambler」を使えば、普通に話しながら返信するだけで「えー」「あの」などの言い淀みを自動除去し、読みやすく即送信できる文章に整えてくれます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#18</span>
+              <h3 class="tip-title">「Search Live」でカメラを見せながらリアルタイム音声検索</h3>
+            </div>
+            <p class="tip-body">
+              Android / iOS の Google アプリで<a href="https://blog.google/products-and-platforms/products/search/search-live-global-expansion/" target="_blank" rel="noopener noreferrer">検索バー下の Live アイコンをタップ</a>するとリアルタイム音声会話が開始。カメラをオンにして見ているものを共有すれば、会話しながら手順ガイドや周辺店舗リスト、Web リンクが<a href="https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/" target="_blank" rel="noopener noreferrer">画面にビジュアル表示</a>されます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="daily-ai">
+            <div class="tip-top">
+              <span class="tip-num">#19</span>
+              <h3 class="tip-title">気になるトピックの最新情報を検索の AI モードに自動監視させる</h3>
+            </div>
+            <p class="tip-body">
+              入手困難なチケットの発売開始、週末の新イベント、値下げ情報など、<a href="https://x.com/rmstein/status/2104720139971404016" target="_blank" rel="noopener noreferrer">AI モードに探してほしい条件を伝えるだけ</a>。検索がサイト・フォーラム・販売店を継続チェックし、新着情報が出たら Google アプリにリンク付きでアラートを届けてくれます。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 3: 学習・リサーチ・翻訳 (20-26) -->
+      <section class="category-section deferred-section" data-category="learning">
+        <div class="category-header">
+          <h2><span class="section-num">3</span>学習・リサーチ・語学（#20〜#26）</h2>
+          <span class="category-count">7件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#20</span>
+              <h3 class="tip-title">Gemini Canvas で学習クイズ・料金計算ツール・文書を共同作成</h3>
+            </div>
+            <p class="tip-body">
+              チャットの横に開くインタラクティブな作業スペース <a href="https://gemini.google/overview/canvas/" target="_blank" rel="noopener noreferrer">Gemini Canvas</a> を使えば、<a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks" target="_blank" rel="noopener noreferrer">授業 PDF のフラッシュカード化、スプレッドシートからの料金計算機作成、文章トーンの選択箇所リライト</a>がその場で完結。講義ノートから4択クイズを作るのも一瞬です。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#21</span>
+              <h3 class="tip-title">Gemini Notebook の音声レコーダーで移動中に講義や思考を録音</h3>
+            </div>
+            <p class="tip-body">
+              手書きノートやプリントの写真アップロードに対応している <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">Gemini Notebook</a> のモバイルアプリに<a href="https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/" target="_blank" rel="noopener noreferrer">音声レコーダー</a>が登場。講義や思いつきを録音して他の資料と一緒に管理し、そのままチャット・引用・継続編集ができます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#22</span>
+              <h3 class="tip-title">Gemini Notebook でカスタムスライドやナレーション付き動画概要を作成</h3>
+            </div>
+            <p class="tip-body">
+              アップロードした資料から、<a href="https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/" target="_blank" rel="noopener noreferrer">スライド資料やナレーション付き動画概要を生成</a>可能。レンダリング前に構成アウトラインやビジュアルスタイルを確認・編集して自分好みに仕上げられます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#23</span>
+              <h3 class="tip-title">複雑な概念を Gemini のインタラクティブ 3D モデル＆シミュレーションで理解</h3>
+            </div>
+            <p class="tip-body">
+              月の満ち欠け、回転する分子構造、物理シミュレーションなど、文章だけでは掴みにくい仕組みをチャット内で直接操作できる<a href="https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/" target="_blank" rel="noopener noreferrer">インタラクティブな 3D モデル</a>として可視化できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#24</span>
+              <h3 class="tip-title">Google 検索でどんな科目も解説付き練習クイズを作成</h3>
+            </div>
+            <p class="tip-body">
+              Google 検索で直接、各問題の解説が付いた<a href="https://blog.google/products-and-platforms/products/search/back-to-school-study-tools/" target="_blank" rel="noopener noreferrer">インタラクティブな練習クイズ</a>を作れます。SAT などの資格・標準テスト対策にも便利です。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#24）">コピー</button>
+              </div>
+              <p class="prompt-text">SAT 対策として、最頻出の英単語を使った練習クイズを作って。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#25</span>
+              <h3 class="tip-title">「かこって検索」で1枚の画像内の複数オブジェクトをまとめて質問</h3>
+            </div>
+            <p class="tip-body">
+              Android スマホ画面で<a href="https://blog.google/products-and-platforms/products/search/circle-to-search-february-2026/" target="_blank" rel="noopener noreferrer">複数の対象を囲んでまとめて質問</a>できます。たとえば水槽の写真で複数の魚を囲み、「これらの魚は何の種類で、どうやって共存しているの？」と一気に調べられます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="learning">
+            <div class="tip-top">
+              <span class="tip-num">#26</span>
+              <h3 class="tip-title">Google 翻訳でリスニング・スピーキング＆発音練習</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://translate.google.com/about/" target="_blank" rel="noopener noreferrer">Google 翻訳</a>アプリの「練習」からレベルと目標を設定すると、自分専用の聴く・話す練習セッションを生成。Android 版（米国・インドの英語／スペイン語／ヒンディー語対応）では <a href="https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years" target="_blank" rel="noopener noreferrer">AI による発音フィードバック</a>も受けられます。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 4: 開発・アプリ構築・エージェント (27-33) -->
+      <section class="category-section deferred-section" data-category="dev">
+        <div class="category-header">
+          <h2><span class="section-num">4</span>開発・アプリ構築・エージェント（#27〜#33）</h2>
+          <span class="category-count">7件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#27</span>
+              <h3 class="tip-title">Google Antigravity でコーディング・テスト・マルチエージェント開発を実行</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> のデスクトップアプリ＆ CLI で最新 Gemini モデルを使った開発が可能。対象プランでは <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noopener noreferrer">Remote Agents がクラウド VM 上で自律実行</a>し、<a href="https://antigravity.google/blog/antigravity-mobile/" target="_blank" rel="noopener noreferrer">モバイル</a>やブラウザから進捗確認してテスト通過済み PR を受け取れます。大規模タスクは <code>/swarm</code> で隔離ワークスペース並列実行にも対応。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#28</span>
+              <h3 class="tip-title">手描きスケッチを Gemini Canvas で動く Web アプリに変換</h3>
+            </div>
+            <p class="tip-body">
+              紙に描いた習慣トラッカーや家計簿、ゲーム盤のラフ案を写真に撮って Gemini アプリへアップし、Canvas を選ぶだけで<a href="https://blog.google/innovation-and-ai/products/gemini-app/turn-drawings-into-apps-gemini" target="_blank" rel="noopener noreferrer">インタラクティブな Web アプリ</a>のプレビューを生成。色や機能もライブで調整できます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#28）">コピー</button>
+              </div>
+              <p class="prompt-text">この手描きスケッチを動く Web アプリとしてコーディングして。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#29</span>
+              <h3 class="tip-title">Google AI Studio で Web アプリやネイティブ Android アプリを構築</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a> で<a href="https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/" target="_blank" rel="noopener noreferrer">プロンプトから本番対応アプリを開発</a>可能。Firebase 連携で DB・認証を追加でき、Kotlin＆Jetpack Compose の<a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-studio-io-2026/" target="_blank" rel="noopener noreferrer">ネイティブ Android アプリ</a>もローカル環境不要でブラウザ内エミュレータ確認できます。対象の新規開発者は Google Cloud への Web デプロイも無料。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#30</span>
+              <h3 class="tip-title">Project Genie でテキストや写真からインタラクティブな世界を生成＆探索</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/tips-prompt-writing-project-genie" target="_blank" rel="noopener noreferrer">短い情景描写や手持ちの写真</a>から世界とキャラクターを <a href="https://deepmind.google/models/nano-banana/nano-banana-3/" target="_blank" rel="noopener noreferrer">Nano Banana 3</a> でプレビュー＆微調整し、一人称・三人称視点でリアルタイム探索できます（例：「サンゴがいっぱいの海中世界」を金魚のキャラクターで探索）。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#31</span>
+              <h3 class="tip-title">Gemini Docs MCP と Agent Skills でコーディングエージェントの精度を劇的向上</h3>
+            </div>
+            <p class="tip-body">
+              学習データの鮮度切れによる古い API コード生成を防止。<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/" target="_blank" rel="noopener noreferrer">Gemini Docs MCP サーバー</a>が最新ドキュメントに接続し、Agent Skills が現行 SDK パターンへ誘導します。2026年4月評価では通常プロンプト比で合格率 96.3%、正解あたりトークン消費 63% 削減を達成。<a href="https://aistudio.google.com/docs/coding-agents" target="_blank" rel="noopener noreferrer">公式ガイドから導入</a>できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#32</span>
+              <h3 class="tip-title">Gemini API の「ファイルスライシング制御」で必要な部分だけ処理＆課金</h3>
+            </div>
+            <p class="tip-body">
+              Google AI Studio や Google Cloud の <a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" target="_blank" rel="noopener noreferrer">file slicing controls</a> を使うと、PDF・Office/OpenDocument・音声・動画を直接渡しつつ、必要なページ・シート範囲・時間区間・レイヤーだけを指定可能。コンテキストを絞り込み、検査した部分だけにトークン課金されます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="dev">
+            <div class="tip-top">
+              <span class="tip-num">#33</span>
+              <h3 class="tip-title">Apache 2.0 のオープンモデル「Gemma 4」を手元のハードウェアでオフライン実行</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/" target="_blank" rel="noopener noreferrer">Gemma 4</a> はオフライン開発やエージェント処理に対応。E2B/E4B はスマホや Raspberry Pi、<a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/" target="_blank" rel="noopener noreferrer">12B</a> は 16GB VRAM/ユニファイドメモリ搭載ノート PC、量子化 26B MoE や 31B はコンシューマー GPU で動作します。Hugging Face / Kaggle / Ollama から取得可能です。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 5: 買い物・家計・スマートホーム (34-41) -->
+      <section class="category-section deferred-section" data-category="shopping">
+        <div class="category-header">
+          <h2><span class="section-num">5</span>買い物・家計・スマートホーム（#34〜#41）</h2>
+          <span class="category-count">8件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#34</span>
+              <h3 class="tip-title">Wallet・Drive・フォトを「Personal Intelligence」に連携</h3>
+            </div>
+            <p class="tip-body">
+              オプトインで <a href="https://wallet.google/" target="_blank" rel="noopener noreferrer">Google Wallet</a>・ドライブ・フォトを Gemini アプリや <a href="https://google.com/ai" target="_blank" rel="noopener noreferrer">AI モード</a>の <a href="https://blog.google/products-and-platforms/products/search/personal-intelligence-expansion/" target="_blank" rel="noopener noreferrer">Personal Intelligence</a> に接続すると、<a href="https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/" target="_blank" rel="noopener noreferrer">家計相談</a>や確定申告向けの散在ドキュメント集計など、自分仕様の回答が得られます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#35</span>
+              <h3 class="tip-title">Gemini in Chrome で画面を切り替えずにレポート要約＆タブ比較</h3>
+            </div>
+            <p class="tip-body">
+              Chrome ツールバーの「Ask Gemini」からサイドパネルを開けば、読んでいるページのすぐ横で長文解説の要約、複数商品の比較、専門用語の噛み砕き、返品ポリシーの手数料・期限チェックなどを<a href="https://blog.google/innovation-and-ai/products/gemini-app/research-with-gemini-in-chrome" target="_blank" rel="noopener noreferrer">タブ切り替えなし</a>でこなせます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#36</span>
+              <h3 class="tip-title">Gmail の Gemini で忘れていた定期課金（サブスク）を洗い出す</h3>
+            </div>
+            <p class="tip-body">
+              Gmail サイドパネルの Gemini に頼めば、<a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/" target="_blank" rel="noopener noreferrer">自動更新されているサブスクリプション</a>を一括抽出して家計見直しに役立てられます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#36）">コピー</button>
+              </div>
+              <p class="prompt-text">過去6か月間の Gmail から定期課金（サブスクリプション）の領収書をすべて見つけて、サービス名・月額料金・次回更新日を一覧にして。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#37</span>
+              <h3 class="tip-title">古着屋・リサイクルショップ巡りで Google レンズを使って年代や相場を調査</h3>
+            </div>
+            <p class="tip-body">
+              Google アプリの <a href="https://search.google/ways-to-search/lens/" target="_blank" rel="noopener noreferrer">レンズ</a>で古着やヴィンテージ品を撮影し、<a href="https://blog.google/products-and-platforms/products/search/thrifting-tips/" target="_blank" rel="noopener noreferrer">「このセーターは何年代のもの？」「このデザイナーについて教えて」</a>と質問。相場価格やコーデ案もその場でチェックできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#38</span>
+              <h3 class="tip-title">厳密な予算上限を指定してパーソナライズされたギフト案をブレスト</h3>
+            </div>
+            <p class="tip-body">
+              相手の人物像・趣味2〜3個・予算上限を具体的に伝えると、ありきたりなリストを避けて<a href="https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" target="_blank" rel="noopener noreferrer">刺さるギフト案</a>を提案してくれます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#38）">コピー</button>
+              </div>
+              <p class="prompt-text">何でも持っているアウトドア好きの父向けに1万円以下のユニークなギフト案を5つ、ガーデニングとのんびりした週末が好きな母向けに1万円以下の心のこもったギフト案を5つ提案して。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#39</span>
+              <h3 class="tip-title">「Universal Cart」で複数ショップの気になる商品・クーポン・カード特典を管理</h3>
+            </div>
+            <p class="tip-body">
+              さまざまなショップの気になる商品を Google の <a href="https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/" target="_blank" rel="noopener noreferrer">Universal Cart</a> に保存しておくと、値下げ・再入荷通知やクーポン情報をまとめて確認可能。Google Wallet で一番お得な決済カードを選んで <a href="https://pay.google.com/about/" target="_blank" rel="noopener noreferrer">Google Pay</a> や各サイトで購入できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#40</span>
+              <h3 class="tip-title">「Price Insights」で店舗間の価格比較＆セール通知をトラッキング</h3>
+            </div>
+            <p class="tip-body">
+              Google で商品をタップして <a href="https://support.google.com/faqs/answer/10675605" target="_blank" rel="noopener noreferrer">価格インサイト</a>を開くと、各店の価格比較と現在価格が安い／普通／高いかを判定。「価格をトラッキング」しておけば、<a href="https://blog.google/products-and-platforms/products/shopping/black-friday-cyber-monday-shopping-tips-2026" target="_blank" rel="noopener noreferrer">セール時に通知</a>を受け取れます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="shopping">
+            <div class="tip-top">
+              <span class="tip-num">#41</span>
+              <h3 class="tip-title">Gemini for Home の「継続会話」で毎回ウェイクワードを言わずに会話</h3>
+            </div>
+            <p class="tip-body">
+              Google Home アプリで <a href="https://blog.google/products-and-platforms/devices/how-to-use-gemini-continued-conversation/" target="_blank" rel="noopener noreferrer">Continued Conversation</a> をオンにすると、<a href="https://blog.google/products-and-platforms/devices/google-nest/gemini-for-home-launch/" target="_blank" rel="noopener noreferrer">Gemini for Home</a> が文脈を保持し、「OK Google」を繰り返さずに<a href="https://blog.google/products-and-platforms/devices/google-nest/gemini-home-voice-assistant-tips/" target="_blank" rel="noopener noreferrer">追加質問</a>可能（例：「今日のニュースは？」→「2つ目を詳しく教えて」）。周囲の雑談も自動で除外します。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 6: 暮らし・ファッション・健康・エンタメ (42-47) -->
+      <section class="category-section deferred-section" data-category="lifestyle">
+        <div class="category-header">
+          <h2><span class="section-num">6</span>暮らし・ファッション・健康・エンタメ（#42〜#47）</h2>
+          <span class="category-count">6件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#42</span>
+              <h3 class="tip-title">部屋の写真1枚から AI モードで模様替え・家具選びを相談</h3>
+            </div>
+            <p class="tip-body">
+              検索の AI モードに部屋の写真をアップして、<a href="https://blog.google/products-and-platforms/products/search/home-decor-tips/" target="_blank" rel="noopener noreferrer">空間やテイストに合う家具・壁色・レイアウト案</a>を提案してもらえます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#42）">コピー</button>
+              </div>
+              <p class="prompt-text">このリビングの雰囲気に合うおすすめのソファを教えて。壁の幅は約210cm（84インチ）です。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#43</span>
+              <h3 class="tip-title">Gemini をパーソナルスタイリストにして購入前に全身コーデを試着プレビュー</h3>
+            </div>
+            <p class="tip-body">
+              自分の写真と気になっている服のスクショを Gemini アプリに一緒にアップロードすると、<a href="https://blog.google/products-and-platforms/products/gemini/stylist-outfit-tips-gemini/" target="_blank" rel="noopener noreferrer">購入前に全身コーデを可視化</a>。「トップスを別の色に変えて見せて」といった部分調整もできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#44</span>
+              <h3 class="tip-title">Google フォトでデジタルワードローブを作りバーチャル試着</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://photos.google.com/" target="_blank" rel="noopener noreferrer">Google フォト</a>が過去の写真から手持ちの服を自動で <a href="https://blog.google/products-and-platforms/products/photos/google-photos-wardrobe-feature" target="_blank" rel="noopener noreferrer">ワードローブコレクション</a>に分類。トップス・ボトムス・アクセサリーで絞り込んでムードボードを組み、「Try it on」で着替える前にバーチャル試着できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#45</span>
+              <h3 class="tip-title">調理中の代用食材チェック＆冷蔵庫の余り物アレンジをリアルタイム相談</h3>
+            </div>
+            <p class="tip-body">
+              料理中に材料が足りないときの<a href="https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" target="_blank" rel="noopener noreferrer">代用案（だし・卵・バターミルクなど）</a>や、余り物での時短レシピを即座に提案してもらえます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#45）">コピー</button>
+              </div>
+              <p class="prompt-text">冷蔵庫に［食材1］、［食材2］、［食材3］が余っています。この組み合わせで30分以内に作れる、簡単でみんなに喜ばれるレシピを3つ教えて。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#46</span>
+              <h3 class="tip-title">「Google Health Coach」で運動・睡眠・体調に合わせたパーソナル指導</h3>
+            </div>
+            <p class="tip-body">
+              Google Health アプリの <a href="https://blog.google/products-and-platforms/products/google-health/google-health-coach/" target="_blank" rel="noopener noreferrer">Google Health Coach</a> が目標・生活リズム・器具・ケガの状況に合わせて柔軟に調整。Premium ではフィットネス・睡眠・栄養・周期の分析や週間メニュー作成、いつでも相談できる「Ask Coach」が Pixel Watch / Fitbit / 対応サードパーティ端末で使えます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="lifestyle">
+            <div class="tip-top">
+              <span class="tip-num">#47</span>
+              <h3 class="tip-title">Ask YouTube &amp; Ask Music で気分に合うフィードや新曲・ポッドキャストを発見</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a> ホーム画面を<a href="https://blog.google/products-and-platforms/products/youtube/made-on-youtube-updates-2026/" target="_blank" rel="noopener noreferrer">今の気分に合わせたカスタムフィード</a>に整え、Ask YouTube でおすすめ動画、Ask Music で新曲を発見。週次のポッドキャスト要約をまとめる Podcast Lineup も便利です。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 7: 旅行・Google マップ (48-55) -->
+      <section class="category-section deferred-section" data-category="travel">
+        <div class="category-header">
+          <h2><span class="section-num">7</span>旅行・Google マップ（#48〜#55）</h2>
+          <span class="category-count">8件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#48</span>
+              <h3 class="tip-title">AI モードの Canvas で思いつきメモからカスタム旅行プランを作成</h3>
+            </div>
+            <p class="tip-body">
+              検索の AI モードで <code>+</code> メニューから Canvas を選び、同行者・予算・ペース・ペット可スポットなど<a href="https://blog.google/products-and-platforms/products/search/tips-prompts-ai-mode-canvas-travel-planning" target="_blank" rel="noopener noreferrer">理想の旅を自由に書き出すだけ</a>。フライト・ホテル・日別ルート入りの旅程案がサイドパネルに生成され、追加質問でどんどんブラッシュアップできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#49</span>
+              <h3 class="tip-title">Intelligent Eyewear で耳元リアルタイム翻訳＆音声道案内</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/" target="_blank" rel="noopener noreferrer">フレームのタッチパッドを長押し</a>して「ライブ翻訳を開始」と言えば、Google 翻訳による70言語以上の翻訳を耳元で聴取可能。声で目的地を指定し、Google マップの徒歩・自転車・車ナビを音声で聞くこともできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#50</span>
+              <h3 class="tip-title">Google フライトの「Flight Deals」で理想の旅先のお得な航空券を発掘</h3>
+            </div>
+            <p class="tip-body">
+              日程や行き先が柔軟なら、Google フライト左上メニューの <a href="https://www.google.com/travel/flights/deals" target="_blank" rel="noopener noreferrer">Flight Deals</a> で希望を文章入力。数百の航空会社・予約サイトのリアルタイムデータから、<a href="https://blog.google/products-and-platforms/products/search/google-flights-ai-flight-deals/" target="_blank" rel="noopener noreferrer">思いがけない穴場も含むお得な航空券</a>を探してくれます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#50）">コピー</button>
+              </div>
+              <p class="prompt-text">この冬に1週間行ける、グルメが充実した都市への直行便限定のお得な航空券を探して。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#51</span>
+              <h3 class="tip-title">「Ask Maps」で外出先の複雑なリアル世界クエスチョンに即回答</h3>
+            </div>
+            <p class="tip-body">
+              3億か所の最新スポット情報と Gemini を組み合わせた <a href="https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/" target="_blank" rel="noopener noreferrer">Ask Maps</a> なら、<a href="https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/" target="_blank" rel="noopener noreferrer">会話形式で細かな条件検索</a>が可能。出発前に役立つ豆知識・天気・駐車場情報もまとめて表示してくれます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#51）">コピー</button>
+              </div>
+              <p class="prompt-text">今夜ナイター照明付きで遊べる公営のテニスコートはある？</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#52</span>
+              <h3 class="tip-title">Google マップの保存リストを Ask Maps で数秒検索</h3>
+            </div>
+            <p class="tip-body">
+              何百個もあるピンをスクロールする代わりに、Ask Maps で<a href="https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/" target="_blank" rel="noopener noreferrer">自分の保存リストを横断検索</a>。リアルタイムの空席状況までチェックしてくれます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#52）">コピー</button>
+              </div>
+              <p class="prompt-text">自分の保存リストの中で、今から30分以内に5人で入れるお店はどこ？</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#53</span>
+              <h3 class="tip-title">Google マップのナビ中にハンズフリーで寄り道検索や到着時刻共有</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/products-and-platforms/products/maps/gemini-navigation-features-landmark-lens/" target="_blank" rel="noopener noreferrer">車</a>・<a href="https://blog.google/products-and-platforms/products/maps/gemini-navigation-biking-walking/" target="_blank" rel="noopener noreferrer">徒歩・自転車</a>のナビ中に手を止めずに Gemini へ質問可能。「OK Google、今どのエリアにいる？」「近くで高評価のレストランは？」や到着予想時刻の共有まで声だけで完結します。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#54</span>
+              <h3 class="tip-title">予算上限を決めて複数の旅行スタイル案を Gemini で比較</h3>
+            </div>
+            <p class="tip-body">
+              1日あたりまたは総額の予算上限を伝えて複数パターンの旅程を並べて作らせれば、<a href="https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" target="_blank" rel="noopener noreferrer">トレードオフを比較しながら最適なプラン</a>を選べます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#54）">コピー</button>
+              </div>
+              <p class="prompt-text">1日あたり約5万円（$350）の予算でアメリカ南西部の国立公園＆キャンプ5日間プランを作って。あわせて「一人ウェルネス旅」版と「格安バックパッカー」版のバリエーションも並べて比較して。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="travel">
+            <div class="tip-top">
+              <span class="tip-num">#55</span>
+              <h3 class="tip-title">AI モードで航空券の価格変動を自動トラッキング</h3>
+            </div>
+            <p class="tip-body">
+              行き先と日程を伝えたうえで、「このフライトの価格をトラッキングして」と頼めば、<a href="https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/" target="_blank" rel="noopener noreferrer">AI モードが価格を監視</a>し、変動があった際にメールで知らせてくれます。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 8: 写真・動画・画像生成 (56-61) -->
+      <section class="category-section deferred-section" data-category="media">
+        <div class="category-header">
+          <h2><span class="section-num">8</span>写真・動画・画像生成（#56〜#61）</h2>
+          <span class="category-count">6件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#56</span>
+              <h3 class="tip-title">Google フォトの「Video Remix」で日常クリップを数秒でリスタイル</h3>
+            </div>
+            <p class="tip-body">
+              Google フォトの<a href="https://blog.google/products-and-platforms/products/photos/google-photos-create-tab-editing-tools/" target="_blank" rel="noopener noreferrer">作成タブ</a>にある <a href="https://blog.google/products-and-platforms/products/photos/video-remix" target="_blank" rel="noopener noreferrer">Video Remix</a>（<a href="https://deepmind.google/models/gemini-omni/" target="_blank" rel="noopener noreferrer">Gemini Omni</a> 搭載）で、映画風のライティング変更、背景差し替え、水彩・スケッチブック・油絵風エフェクトを数タップで適用できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#57</span>
+              <h3 class="tip-title">Google フォトで音楽のビートに自動で合わせたハイライト動画を作成</h3>
+            </div>
+            <p class="tip-body">
+              作成タブの<a href="https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/" target="_blank" rel="noopener noreferrer">「動画メーカー」</a>で作りたいハイライトの雰囲気を伝え、写真やクリップを選ぶだけ。テンプレートとスマートなビート同期機能で、選んだ BGM のテンポに合わせてカット割りを自動で揃えてくれます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#58</span>
+              <h3 class="tip-title">「Ask Photos」に言葉で頼むだけで写真を自然レタッチ</h3>
+            </div>
+            <p class="tip-body">
+              Ask Photos を使えば、<a href="https://blog.google/products-and-platforms/products/photos/ask-button-ask-photos-tips/" target="_blank" rel="noopener noreferrer">簡単な補正から複数ステップの高度な編集</a>まで会話で指示可能。「もっと良い感じにして」「ガラスの反射を消して、閉じた目を開けて」と伝えるだけで仕上がります。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#59</span>
+              <h3 class="tip-title">Google フォトの「2026 Recap」で1年の思い出をストーリー化</h3>
+            </div>
+            <p class="tip-body">
+              アプリ上部の <a href="https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/" target="_blank" rel="noopener noreferrer">2026 Recap</a> を開き、Gemini 機能をオンにすると、厳選ストーリーや遊び心あるテーマ、パーソナライズされたキャプションを追加。写真の差し替え・非表示や BGM 変更をしてからシェアできます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#60</span>
+              <h3 class="tip-title">Gemini × Nano Banana で自分の好みやライフスタイルを反映した画像を生成</h3>
+            </div>
+            <p class="tip-body">
+              Personal Intelligence と Google アプリを連携しておけば、手動で写真をアップしなくても<a href="https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana/" target="_blank" rel="noopener noreferrer">自分の好みや Google フォトの文脈を汲み取った画像</a>を短いプロンプトで生成できます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#60）">コピー</button>
+              </div>
+              <p class="prompt-text">私にとっての「無人島に持っていく必需品」を1枚のイラストにして。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="media">
+            <div class="tip-top">
+              <span class="tip-num">#61</span>
+              <h3 class="tip-title">Nano Banana 3 で画像の一部だけを指定色・透過ステッカーにピンポイント編集</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">ジャケット・看板・商品など画像の1パーツだけ</a>を選び、他の部分はそのまま維持して変更可能。具体的な HEX カラーコードでの色変更や、透過背景ステッカー作成にも対応しています。
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Category 9: セキュリティ・ファミリー・安心機能 (62-70) -->
+      <section class="category-section deferred-section" data-category="security">
+        <div class="category-header">
+          <h2><span class="section-num">9</span>セキュリティ・ファミリー・安心機能（#62〜#70）</h2>
+          <span class="category-count">9件</span>
+        </div>
+        <ul class="tips-grid" role="list">
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#62</span>
+              <h3 class="tip-title">「Ask Family Link」にチャットで話しかけて保護者による使用制限を変更</h3>
+            </div>
+            <p class="tip-body">
+              <a href="https://families.google/familylink/" target="_blank" rel="noopener noreferrer">Google Family Link</a> 内蔵の Ask Family Link で、子どもの利用状況確認やアドバイス取得、<a href="https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/" target="_blank" rel="noopener noreferrer">端末設定のチャットからの直接変更</a>ができます。
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-header">
+                <span class="prompt-label">プロンプト例</span>
+                <button type="button" class="copy-btn" aria-label="プロンプトをコピー（#62）">コピー</button>
+              </div>
+              <p class="prompt-text">夕食の時間なのでアレックスのスマホをロックして／ダウンタイムを夜8時に変更して／ボーナス利用時間を30分追加して。</p>
+            </div>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#63</span>
+              <h3 class="tip-title">「SynthID Detector」で AI 生成・編集されたメディアを見分ける</h3>
+            </div>
+            <p class="tip-body">
+              画像・動画・音声ファイルを <a href="https://synthid.com/" target="_blank" rel="noopener noreferrer">SynthID Detector</a> にアップロードするだけで、Google やパートナー AI ツールによる <a href="https://blog.google/technology/ai/google-synthid-ai-content-detector/" target="_blank" rel="noopener noreferrer">SynthID 電子透かし</a>が含まれているかを簡単に判定できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#64</span>
+              <h3 class="tip-title">表示される広告の透明性確認とパーソナライズ調整</h3>
+            </div>
+            <p class="tip-body">
+              検索・YouTube・Discover の広告にある三点リーダーから広告主の確認情報や<a href="https://blog.google/products/ads-commerce/google-ads-ai-transparency-labels/" target="_blank" rel="noopener noreferrer">「この広告の作成方法」（生成 AI 利用の開示など）</a>をチェック可能。<a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">マイ アド センター</a>で広告の好み設定や繊細なトピックの制限もいつでも行えます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#65</span>
+              <h3 class="tip-title">Google アカウントの外部アプリ連携を棚卸し＆パスキーへ移行</h3>
+            </div>
+            <p class="tip-body">
+              2分で終わる <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google セキュリティ診断</a>で<a href="https://blog.google/innovation-and-ai/technology/safety-security/google-security-checkup/" target="_blank" rel="noopener noreferrer">ログイン済み端末や使っていない外部アプリ連携</a>を削除。あわせて<a href="https://blog.google/innovation-and-ai/technology/safety-security/how-to-set-up-passkey/" target="_blank" rel="noopener noreferrer">パスキー</a>を設定しておけば、偽サイトによるパスワード搾取も防げます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#66</span>
+              <h3 class="tip-title">最新の詐欺広告を見抜いて不審な広告を報告する</h3>
+            </div>
+            <p class="tip-body">
+              Gemini の支援によりポリシー違反広告の 99% 以上が事前ブロックされていますが、うますぎる話に注意し、URL を確認して<a href="https://blog.google/products/ads-commerce/how-to-spot-scam-ads/" target="_blank" rel="noopener noreferrer">詐欺広告を回避</a>しましょう。怪しい広告は三点リーダーメニューからすぐ報告できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#67</span>
+              <h3 class="tip-title">Pixel 11 で知らない番号からの着信を Gemini が会話形式でスクリーニング</h3>
+            </div>
+            <p class="tip-body">
+              見知らぬ番号から着信したらスクリーニングをタップ。Gemini が相手と<a href="https://blog.google/security/new-android-security-features-dec-2026/" target="_blank" rel="noopener noreferrer">自然なやり取りで用件を確認</a>し、画面にリアルタイム文字起こしを表示してくれるため、出るか切るかを落ち着いて判断できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#68</span>
+              <h3 class="tip-title">怪しい SMS やメッセージを「かこって検索」またはレンズで詐欺判定</h3>
+            </div>
+            <p class="tip-body">
+              不審なメッセージを受け取ったらリンクを押す前に、Android の「かこって検索」で<a href="https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/" target="_blank" rel="noopener noreferrer">メッセージを囲む</a>だけで AI 概要が詐欺の可能性と対処法を案内。iOS / Android の Google アプリのレンズからスクショを読み込んでも同様に確認できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#69</span>
+              <h3 class="tip-title">Android 17 の設定画面から直接スクリーンタイムとダウンタイムを管理</h3>
+            </div>
+            <p class="tip-body">
+              Android 17 の設定に組み込まれた <a href="https://blog.google/products-and-platforms/platforms/android/new-expanded-android-parental-controls/" target="_blank" rel="noopener noreferrer">Android 保護者による使用制限</a>を PIN で保護。1日の利用時間上限、夜間の端末ロック（ダウンタイム）、Google Play の年齢制限フィルタ、アプリごとの制限・ブロックをまとめて設定できます。
+            </p>
+          </li>
+
+          <li class="tip-card" data-category="security">
+            <div class="tip-top">
+              <span class="tip-num">#70</span>
+              <h3 class="tip-title">信頼できる家族や友人を「復元用連絡先」に登録してロックアウトに備える</h3>
+            </div>
+            <p class="tip-body">
+              スマホ紛失やアカウントロック時に備え、<a href="https://myaccount.google.com/signinoptions/recoverycontacts" target="_blank" rel="noopener noreferrer">復元用連絡先</a>を最大10人まで設定可能。いざという時に本人確認を<a href="https://blog.google/innovation-and-ai/technology/safety-security/world-password-day-2026/" target="_blank" rel="noopener noreferrer">手伝ってもらえる</a>一方で、連絡先の相手があなたのアカウントや個人情報へアクセスすることはありません。
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <a href="/">トークン枠・使い分けガイドへ戻る</a> &middot;
+      Source: <a href="https://x.com/NewsFromGoogle/status/2135763894199050439" target="_blank" rel="noopener noreferrer">@NewsFromGoogle (Dec 24, 2026)</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const searchInput = document.getElementById("tips-search");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+      const sections = Array.from(document.querySelectorAll(".category-section"));
+      const cards = Array.from(document.querySelectorAll(".tip-card"));
+      const resultCount = document.getElementById("result-count");
+      const clearBtn = document.getElementById("clear-filters");
+      const emptyState = document.getElementById("empty-state");
+      const emptyReset = document.getElementById("empty-reset");
+      const copyStatus = document.getElementById("copy-status");
+
+      let activeCategory = "all";
+
+      // 検索用テキストを事前キャッシュしてフィルタ処理を高速化
+      const cardIndex = cards.map((card) => ({
+        el: card,
+        category: card.dataset.category,
+        text: card.textContent.toLowerCase(),
+      }));
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const terms = query ? query.split(/\s+/) : [];
+        let visibleTotal = 0;
+
+        for (const item of cardIndex) {
+          const matchesCategory =
+            activeCategory === "all" || item.category === activeCategory;
+          const matchesQuery =
+            terms.length === 0 || terms.every((t) => item.text.includes(t));
+          const isVisible = matchesCategory && matchesQuery;
+          item.el.hidden = !isVisible;
+          if (isVisible) visibleTotal += 1;
+        }
+
+        for (const section of sections) {
+          const visibleInSection = section.querySelectorAll(".tip-card:not([hidden])").length;
+          section.hidden = visibleInSection === 0;
+          const countBadge = section.querySelector(".category-count");
+          if (countBadge) {
+            countBadge.textContent = `${visibleInSection}件`;
+          }
+        }
+
+        const isFiltered = activeCategory !== "all" || query.length > 0;
+        clearBtn.hidden = !isFiltered;
+        emptyState.hidden = visibleTotal > 0;
+        resultCount.textContent = isFiltered
+          ? `${visibleTotal} / ${cards.length} 件を表示中`
+          : `全 ${cards.length} 件を表示中`;
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category || "all";
+          filterButtons.forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      function resetAll() {
+        activeCategory = "all";
+        searchInput.value = "";
+        filterButtons.forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.category === "all"));
+        });
+        applyFilters();
+        searchInput.focus();
+      }
+
+      clearBtn.addEventListener("click", resetAll);
+      emptyReset.addEventListener("click", resetAll);
+
+      // プロンプトのワンクリックコピー
+      document.addEventListener("click", async (event) => {
+        const btn = event.target.closest(".copy-btn");
+        if (!btn) return;
+        const box = btn.closest(".prompt-box");
+        const promptEl = box && box.querySelector(".prompt-text");
+        if (!promptEl) return;
+
+        const text = promptEl.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "コピー済み";
+          btn.classList.add("is-copied");
+          copyStatus.textContent = "プロンプトをクリップボードにコピーしました。";
+          setTimeout(() => {
+            btn.textContent = "コピー";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        } catch {
+          copyStatus.textContent = "コピーに失敗しました。テキストを手動で選択してください。";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
