@@ -6,8 +6,11 @@
   <title>2026年 Google AI 活用チップス＆プロンプト70選 | AI Usage &amp; Quota Guide</title>
   <meta name="description" content="最新 Gemini モデル、検索の AI モード、Ask Maps、Gemini in Chrome など、Google が 2026 年に紹介した役立つ70の活用術とプロンプトを日本語でカテゴリ別に整理。検索・絞り込み・プロンプトコピー対応。" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0071e3" />
+  <meta name="theme-color" content="#7f0019" />
   <link rel="canonical" href="https://ai-quota-guide.omega-playground.workers.dev/tips/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Open Graph / SNS シェア設定 -->
   <meta property="og:type" content="article" />
@@ -111,21 +114,38 @@
   </script>
   <style>
     :root {
-      --bg: #f8f9fa;
+      /* MUJI DESIGN.md カラーパレット */
+      --muji-red: #7f0019;
+      --muji-red-accent: #dd0c14;
+      --muji-kinari: #f4eede;
+      --muji-beige: #e0ceaa;
+      --text-primary: #3c3c43;
+      --text-secondary: #6d6d72;
+      --text-tertiary: #76767b;
+      --border: #d8d8d9;
+      --border-light: #ebebec;
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f5;
       --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --border: #e5e5ea;
-      --accent: #0071e3;
-      --accent-hover: #005bb5;
-      --accent-soft: #eef5ff;
-      --green: #1e7e34;
-      --green-soft: #edf7f0;
-      --amber: #9a6700;
-      --amber-soft: #fff8e6;
-      --purple: #6b21a8;
-      --purple-soft: #f5f0ff;
-      --radius: 14px;
+
+      /* スペーシングスケール（12段階: 4px〜96px） */
+      --space-xxxxs: 4px;
+      --space-xxxs: 8px;
+      --space-xxs: 12px;
+      --space-xs: 16px;
+      --space-s: 20px;
+      --space-sm: 24px;
+      --space-m: 32px;
+      --space-ml: 40px;
+      --space-l: 48px;
+      --space-xl: 56px;
+      --space-xxl: 64px;
+      --space-xxxl: 80px;
+      --space-xxxxl: 96px;
+
+      /* 角丸（MUJI 準拠: カード/入力欄は 0px、ボタン/バッジは 4px） */
+      --radius-none: 0px;
+      --radius-sm: 4px;
     }
 
     * {
@@ -135,12 +155,19 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans JP Fallback", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: normal;
+      font-feature-settings: normal;
+      font-kerning: auto;
+      overflow-wrap: break-word;
+      line-break: strict;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
-      padding: 24px 20px 80px;
+      padding: 0 var(--space-m) var(--space-xxxl);
     }
 
     /* スクリーンリーダー専用テキスト */
@@ -162,22 +189,22 @@
       top: 12px;
       left: 12px;
       z-index: 100;
-      background: var(--text);
+      background: var(--text-primary);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
+      padding: var(--space-xxxs) var(--space-xs);
+      border-radius: var(--radius-sm);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     :where(a:any-link, button, input):focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 2px solid var(--muji-red);
       outline-offset: 2px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -187,19 +214,23 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 18px;
-      margin-bottom: 32px;
+      gap: var(--space-xxs);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-none);
+      padding: var(--space-xs) 0;
+      margin-bottom: var(--space-m);
     }
 
     .site-brand {
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text);
+      line-height: 1.4;
+      letter-spacing: normal;
+      color: var(--muji-red);
       text-decoration: none;
     }
 
@@ -207,7 +238,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--space-xxxs);
       list-style: none;
       padding: 0;
       margin: 0;
@@ -216,83 +247,91 @@
     .site-nav-link {
       display: inline-flex;
       align-items: center;
-      min-block-size: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
+      min-block-size: 44px;
+      padding: var(--space-xxxs) var(--space-xs);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-secondary);
       text-decoration: none;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .site-nav-link:hover {
-      background: #f2f2f7;
-      color: var(--text);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
     }
 
     .site-nav-link[aria-current="page"] {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--muji-kinari);
+      color: var(--muji-red);
     }
 
     header {
-      margin-bottom: 28px;
+      background: var(--muji-kinari);
+      border-radius: var(--radius-none);
+      padding: var(--space-l) var(--space-ml);
+      margin-bottom: var(--space-m);
     }
 
     .eyebrow {
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: normal;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
+      color: var(--muji-red);
+      margin-bottom: var(--space-xxxs);
     }
 
     h1 {
-      font-size: clamp(24px, 4vw, 34px);
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 12px;
+      line-height: 1.6;
+      letter-spacing: normal;
+      color: var(--text-primary);
+      margin-bottom: var(--space-xxs);
     }
 
     .lead {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 760px;
-      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: var(--space-xxs);
     }
 
     .source-meta {
-      font-size: 12.5px;
-      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-tertiary);
     }
 
     .source-meta a {
-      color: var(--accent);
-      text-decoration: none;
+      color: var(--muji-red);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .source-meta a:hover {
-      text-decoration: underline;
+      opacity: 0.8;
     }
 
     /* 検索・カテゴリ絞り込みパネル */
     .controls {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 24px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-none);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
     }
 
     .search-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-xxs);
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: var(--space-xs);
     }
 
     .search-input-wrap {
@@ -302,80 +341,85 @@
 
     .search-input {
       width: 100%;
-      min-block-size: 42px;
-      padding: 9px 14px;
+      min-block-size: 44px;
+      padding: var(--space-xxxs) var(--space-xxs);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14.5px;
-      color: var(--text);
-      background: #fafafa;
+      border-radius: var(--radius-none);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg);
       font-family: inherit;
     }
 
     .search-input:focus {
-      background: var(--surface);
-      border-color: var(--accent);
+      background: var(--bg);
+      border-color: var(--text-primary);
     }
 
     .result-count {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-secondary);
       white-space: nowrap;
     }
 
     .clear-btn {
-      min-block-size: 36px;
-      padding: 6px 12px;
+      min-block-size: 44px;
+      padding: var(--space-xxxs) var(--space-xs);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
       cursor: pointer;
     }
 
     .clear-btn:hover {
-      background: #f2f2f7;
+      background: var(--bg);
+      border-color: var(--text-primary);
     }
 
     .filter-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--space-xxxs);
     }
 
     .filter-btn {
-      min-block-size: 34px;
-      padding: 5px 12px;
+      min-block-size: 44px;
+      padding: var(--space-xxxs) 14px;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .filter-btn:hover {
-      background: #f2f2f7;
+      border-color: var(--text-primary);
     }
 
     .filter-btn[aria-pressed="true"] {
-      background: var(--text);
-      border-color: var(--text);
+      background: var(--text-primary);
+      border-color: var(--text-primary);
       color: #ffffff;
     }
 
     /* カテゴリセクション */
     .category-section {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-bottom: 24px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-none);
+      padding: var(--space-m);
+      margin-bottom: var(--space-sm);
     }
 
     /* 初期ビューポート外のセクションはレンダリングを遅延して高速化 */
@@ -393,58 +437,68 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      gap: var(--space-xxs);
+      margin-bottom: var(--space-s);
+      padding-bottom: var(--space-xxs);
       border-bottom: 1px solid var(--border);
     }
 
     h2 {
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      line-height: 1.6;
+      letter-spacing: normal;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-xxs);
     }
 
     .section-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--text);
-      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background: var(--muji-kinari);
+      color: var(--muji-red);
+      border: 1px solid var(--muji-beige);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1;
       flex-shrink: 0;
     }
 
     .category-count {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-tertiary);
     }
 
     /* チップス一覧グリッド */
     .tips-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      gap: var(--space-xs);
       list-style: none;
       padding: 0;
     }
 
     .tip-card {
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-none);
+      padding: var(--space-xs);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--space-xxs);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .tip-card:hover {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
     .tip-card[hidden] {
@@ -454,116 +508,126 @@
     .tip-top {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: var(--space-xxs);
     }
 
     .tip-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 30px;
+      min-width: 32px;
       height: 24px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      padding: 0 var(--space-xxxs);
+      border-radius: var(--radius-sm);
+      background: var(--muji-kinari);
+      color: var(--muji-red);
+      border: 1px solid var(--muji-beige);
       font-size: 12px;
       font-weight: 700;
+      line-height: 1;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
     .tip-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.45;
-      color: var(--text);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
     }
 
     .tip-body {
-      font-size: 13.5px;
-      color: #3a3a3c;
-      line-height: 1.7;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tip-body code {
+      font-size: 13px;
+      background: var(--bg-secondary);
+      padding: 1px 4px;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
     }
 
     .tip-body a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
+      color: var(--muji-red);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 400;
     }
 
     .tip-body a:hover {
-      text-decoration: underline;
+      opacity: 0.8;
     }
 
     /* プロンプト例ボックス */
     .prompt-box {
       margin-top: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 14px;
+      background: var(--muji-kinari);
+      border: 1px solid var(--muji-beige);
+      border-left: 3px solid var(--muji-red);
+      border-radius: var(--radius-none);
+      padding: var(--space-xxs) var(--space-xs);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--space-xxxs);
     }
 
     .prompt-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--space-xxxs);
     }
 
     .prompt-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      text-transform: uppercase;
+      letter-spacing: normal;
+      color: var(--muji-red);
     }
 
     .copy-btn {
-      min-block-size: 28px;
-      padding: 3px 10px;
+      min-block-size: 36px;
+      padding: var(--space-xxxxs) var(--space-xxs);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #f5f5f7;
-      color: var(--text);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text-primary);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1.4;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .copy-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--text-primary);
     }
 
     .copy-btn.is-copied {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: var(--green);
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
     }
 
     .prompt-text {
-      font-size: 13px;
-      color: var(--text);
+      font-size: 14px;
+      color: var(--text-primary);
       line-height: 1.6;
       white-space: pre-wrap;
     }
 
     .empty-state {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 24px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-none);
+      padding: var(--space-ml) var(--space-sm);
       text-align: center;
-      color: var(--muted);
-      margin-bottom: 24px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-sm);
     }
 
     .empty-state[hidden] {
@@ -571,35 +635,71 @@
     }
 
     .empty-state p {
-      font-size: 15px;
-      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: var(--space-xxs);
     }
 
     footer {
       text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 32px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-tertiary);
+      margin-top: var(--space-l);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border-light);
     }
 
     footer a {
-      color: var(--accent);
-      text-decoration: none;
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     footer a:hover {
-      text-decoration: underline;
+      color: var(--muji-red);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 767px) {
+      body {
+        font-size: 14px;
+        padding: 0 var(--space-xs) var(--space-xxl);
+      }
+
+      header {
+        padding: var(--space-sm) var(--space-s);
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .lead, .source-meta {
+        font-size: 14px;
+      }
+
       .category-section {
-        padding: 20px 16px;
+        padding: var(--space-s) var(--space-xs);
       }
+
       .controls {
-        padding: 16px;
+        padding: var(--space-xs);
       }
+
       .tips-grid {
         grid-template-columns: 1fr;
+      }
+
+      .site-nav-link {
+        padding: var(--space-xxxs) var(--space-xxs);
+      }
+
+      .copy-btn {
+        min-block-size: 44px;
       }
     }
   </style>
